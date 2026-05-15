@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us | Verdant Roots</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="logo">
+      <span class="logo-leaf">🌿</span>
+      <span class="logo-text">Verdant Roots</span>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html" class="active">About Us</a></li>
+      <li><a href="custom.html">Custom Orders</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <h1>About Verdant Roots</h1>
+    <p>Our story, our team, our mission</p>
+  </div>
+</header>
+
+<section class="section about-section">
+  <div class="about-story">
+    <div class="about-text">
+      <h2>Our Story</h2>
+      <p>Verdant Roots was founded in 2010 by Maria and Carlos Herrera, a husband-and-wife team who turned their lifelong passion for plants into Houston's most beloved neighborhood nursery. What started as a small backyard greenhouse has grown into a 5,000 sq. ft. destination for plant lovers of all experience levels.</p>
+      <p>We believe plants are more than decoration — they're companions. Our mission is to connect people with the natural world, one plant at a time.</p>
+    </div>
+    <div class="about-visual">
+      <div class="founder-card">
+        <div class="founder-avatar">🌿</div>
+        <h3>Maria & Carlos Herrera</h3>
+        <p>Founders & Head Horticulturists</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES TABLE -->
+<section class="section values-section">
+  <div class="section-header">
+    <h2>Our Core Values</h2>
+  </div>
+  <div class="table-wrapper">
+    <table class="values-table" aria-label="Company core values">
+      <thead>
+        <tr>
+          <th scope="col">Value</th>
+          <th scope="col">What It Means to Us</th>
+          <th scope="col">How We Practice It</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>🌱 Sustainability</strong></td>
+          <td>Protecting the planet for future growers</td>
+          <td>Compostable packaging, rainwater collection, organic fertilizers</td>
+        </tr>
+        <tr>
+          <td><strong>💚 Community</strong></td>
+          <td>Houston is our home</td>
+          <td>Free workshops, school partnerships, neighborhood plant swaps</td>
+        </tr>
+        <tr>
+          <td><strong>🔬 Expertise</strong></td>
+          <td>Plants thrive when cared for properly</td>
+          <td>Certified horticulturists on staff, care guides with every purchase</td>
+        </tr>
+        <tr>
+          <td><strong>🎨 Creativity</strong></td>
+          <td>Every arrangement is unique</td>
+          <td>Custom orders, seasonal collections, artistic floral design</td>
+        </tr>
+        <tr>
+          <td><strong>♿ Accessibility</strong></td>
+          <td>Plants are for everyone</td>
+          <td>Wheelchair-accessible store, online ordering, delivery services</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section team-section">
+  <div class="section-header">
+    <h2>Meet the Team</h2>
+    <p>The green-thumbed people behind Verdant Roots</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar" style="background:#c8dfc8;">👩‍🌾</div>
+      <h3>Maria Herrera</h3>
+      <p class="team-role">Co-Founder & Head Florist</p>
+      <p>15+ years in floral design. Specializes in tropical arrangements and custom wedding florals.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background:#d8e8c8;">👨‍🌾</div>
+      <h3>Carlos Herrera</h3>
+      <p class="team-role">Co-Founder & Nursery Director</p>
+      <p>Certified horticulturist with a passion for rare tropicals and sustainable growing practices.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background:#e0daf0;">👩‍💼</div>
+      <h3>Nia Johnson</h3>
+      <p class="team-role">Customer Experience Lead</p>
+      <p>Plant enthusiast and educator. Hosts our monthly beginner workshops every first Saturday.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background:#f0e8d4;">👨‍🔬</div>
+      <h3>Derek Pham</h3>
+      <p class="team-role">Greenhouse Specialist</p>
+      <p>Expert in succulent propagation and orchid care. Manages our 2,000 sq. ft. growing house.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER FEEDBACK FORM -->
+<section class="section feedback-section">
+  <div class="section-header">
+    <h2>Share Your Experience</h2>
+    <p>We'd love to hear from you</p>
+  </div>
+  <form id="feedbackForm" class="feedback-form" onsubmit="handleFeedback(event)" novalidate>
+    <div class="form-group">
+      <label for="fbName">Full Name <span aria-hidden="true">*</span></label>
+      <input type="text" id="fbName" name="fbName" placeholder="Your name" required aria-required="true"/>
+    </div>
+    <div class="form-group">
+      <label for="fbEmail">Email Address <span aria-hidden="true">*</span></label>
+      <input type="email" id="fbEmail" name="fbEmail" placeholder="you@email.com" required aria-required="true"/>
+    </div>
+    <div class="form-group">
+      <label for="fbRating">Overall Rating <span aria-hidden="true">*</span></label>
+      <select id="fbRating" name="fbRating" required aria-required="true">
+        <option value="">Select a rating</option>
+        <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+        <option value="4">⭐⭐⭐⭐ Great</option>
+        <option value="3">⭐⭐⭐ Good</option>
+        <option value="2">⭐⭐ Fair</option>
+        <option value="1">⭐ Poor</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="fbComment">Your Comments <span aria-hidden="true">*</span></label>
+      <textarea id="fbComment" name="fbComment" rows="4" placeholder="Tell us about your experience..." required aria-required="true"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit Feedback</button>
+    <p id="fbMsg" class="sub-msg" aria-live="polite"></p>
+  </form>
+
+  <div id="feedbackList" class="feedback-list">
+    <h3>Recent Reviews</h3>
+    <div id="feedbackItems"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo-leaf">🌿</span>
+      <span class="logo-text">Verdant Roots</span>
+      <p>Bringing nature indoors since 2010.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="custom.html">Custom Orders</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>📍 4201 Greenway Drive, Houston, TX</p>
+      <p>📞 (713) 555-0182</p>
+      <p>✉️ hello@verdantroots.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Verdant Roots Plant Nursery. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

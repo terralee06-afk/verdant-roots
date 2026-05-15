@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Custom Orders | Verdant Roots</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="logo">
+      <span class="logo-leaf">🌿</span>
+      <span class="logo-text">Verdant Roots</span>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="custom.html" class="active">Custom Orders</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <h1>Custom Orders</h1>
+    <p>Unique arrangements and plant gifts, crafted just for you</p>
+  </div>
+</header>
+
+<!-- WHY CUSTOM -->
+<section class="section">
+  <div class="custom-intro">
+    <div class="custom-intro-cards">
+      <div class="intro-card">
+        <span>💍</span>
+        <h3>Weddings</h3>
+        <p>Bridal bouquets, centerpieces, altar arrangements — your dream floral vision, realized.</p>
+      </div>
+      <div class="intro-card">
+        <span>🎁</span>
+        <h3>Gifts</h3>
+        <p>Birthday, anniversary, or just because — personalized plant gift baskets for any occasion.</p>
+      </div>
+      <div class="intro-card">
+        <span>🏢</span>
+        <h3>Corporate</h3>
+        <p>Office greenery subscriptions, event décor, and lobby installations for businesses.</p>
+      </div>
+      <div class="intro-card">
+        <span>🏡</span>
+        <h3>Home Design</h3>
+        <p>Work with our horticulturist to build a plant plan tailored to your home's light and style.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOM ORDER FORM -->
+<section class="section order-section">
+  <div class="section-header">
+    <h2>Place a Custom Order</h2>
+    <p>Fill out the form below and we'll be in touch within 24 hours</p>
+  </div>
+
+  <form id="customOrderForm" class="order-form" onsubmit="handleCustomOrder(event)" novalidate>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="coFirst">First Name <span aria-hidden="true">*</span></label>
+        <input type="text" id="coFirst" placeholder="First name" required aria-required="true"/>
+      </div>
+      <div class="form-group">
+        <label for="coLast">Last Name <span aria-hidden="true">*</span></label>
+        <input type="text" id="coLast" placeholder="Last name" required aria-required="true"/>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="coEmail">Email Address <span aria-hidden="true">*</span></label>
+        <input type="email" id="coEmail" placeholder="you@email.com" required aria-required="true"/>
+      </div>
+      <div class="form-group">
+        <label for="coPhone">Phone Number</label>
+        <input type="tel" id="coPhone" placeholder="(713) 555-0000"/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="coType">Order Type <span aria-hidden="true">*</span></label>
+      <select id="coType" required aria-required="true">
+        <option value="">Select order type</option>
+        <option value="wedding">Wedding / Event Florals</option>
+        <option value="gift">Plant Gift Basket</option>
+        <option value="corporate">Corporate / Office Greenery</option>
+        <option value="home">Home Plant Design Consultation</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="coDate">Desired Date <span aria-hidden="true">*</span></label>
+        <input type="date" id="coDate" required aria-required="true"/>
+      </div>
+      <div class="form-group">
+        <label for="coBudget">Approximate Budget</label>
+        <select id="coBudget">
+          <option value="">Select budget range</option>
+          <option value="under50">Under $50</option>
+          <option value="50-150">$50 – $150</option>
+          <option value="150-500">$150 – $500</option>
+          <option value="500plus">$500+</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="coDetails">Order Details <span aria-hidden="true">*</span></label>
+      <textarea id="coDetails" rows="5" placeholder="Describe your vision — colors, flowers, quantity, delivery address, any special requests..." required aria-required="true"></textarea>
+    </div>
+
+    <div class="form-group checkbox-group">
+      <input type="checkbox" id="coDelivery" name="coDelivery"/>
+      <label for="coDelivery">I need delivery (Houston area only)</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit Custom Order</button>
+    <p id="coMsg" class="sub-msg" aria-live="polite"></p>
+  </form>
+</section>
+
+<!-- SAVED SESSION CART PREVIEW -->
+<section class="section cart-preview-section">
+  <div class="section-header">
+    <h2>Your Saved Cart</h2>
+    <p>Items you added while browsing — ready to include in your custom order</p>
+  </div>
+  <div id="sessionCartItems" class="session-cart"></div>
+  <button class="btn btn-outline" onclick="clearSessionCart()">Clear Cart</button>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-section">
+  <div class="section-header">
+    <h2>How It Works</h2>
+  </div>
+  <ol class="how-steps">
+    <li>
+      <span class="step-num">01</span>
+      <div>
+        <h3>Submit Your Request</h3>
+        <p>Fill out the form above with your vision, date, and budget.</p>
+      </div>
+    </li>
+    <li>
+      <span class="step-num">02</span>
+      <div>
+        <h3>We Design a Proposal</h3>
+        <p>Our team creates a custom plan and sends you a quote within 24 hours.</p>
+      </div>
+    </li>
+    <li>
+      <span class="step-num">03</span>
+      <div>
+        <h3>Approve & Confirm</h3>
+        <p>Review the proposal, request any changes, and confirm with a 50% deposit.</p>
+      </div>
+    </li>
+    <li>
+      <span class="step-num">04</span>
+      <div>
+        <h3>Pickup or Delivery</h3>
+        <p>Your beautiful order is ready on your date — pick up in-store or we deliver to you.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo-leaf">🌿</span>
+      <span class="logo-text">Verdant Roots</span>
+      <p>Bringing nature indoors since 2010.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="custom.html">Custom Orders</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>📍 4201 Greenway Drive, Houston, TX</p>
+      <p>📞 (713) 555-0182</p>
+      <p>✉️ hello@verdantroots.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Verdant Roots Plant Nursery. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

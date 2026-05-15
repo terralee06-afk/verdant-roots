@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery | Verdant Roots</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="logo">
+      <span class="logo-leaf">🌿</span>
+      <span class="logo-text">Verdant Roots</span>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="custom.html">Custom Orders</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <h1>Our Plant Gallery</h1>
+    <p>Browse our full collection — from tropicals to succulents</p>
+  </div>
+</header>
+
+<section class="section">
+  <!-- Filter Buttons -->
+  <div class="filter-bar" role="group" aria-label="Filter plants by category">
+    <button class="filter-btn active" onclick="filterGallery('all', this)">All</button>
+    <button class="filter-btn" onclick="filterGallery('indoor', this)">Indoor</button>
+    <button class="filter-btn" onclick="filterGallery('outdoor', this)">Outdoor</button>
+    <button class="filter-btn" onclick="filterGallery('floral', this)">Floral</button>
+    <button class="filter-btn" onclick="filterGallery('succulent', this)">Succulents</button>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid">
+
+    <article class="gallery-card" data-category="indoor">
+      <div class="gallery-img" style="background:linear-gradient(135deg,#c8dfc8,#a8c8a8);">🪴</div>
+      <div class="gallery-info">
+        <h3>Monstera Deliciosa</h3>
+        <span class="tag">Indoor</span>
+        <p>Split-leaf philodendron. Indirect light. Water weekly.</p>
+        <p class="price">$34.99</p>
+        <button class="btn-cart" onclick="addToCart('Monstera Deliciosa', 34.99)">Add to Cart</button>
+      </div>
+    </article>
+
+    <article class="gallery-card" data-category="succulent">
+      <div class="gallery-img" style="background:linear-gradient(135deg,#e8d5c0,#d4b896);">🌵</div>
+      <div class="gallery-info">
+        <h3>Desert Rose Cactus</h3>
+        <span class="tag">Succulent</span>
+        <p>Full sun. Water sparingly. Seasonal blooms.</p>
+        <p class="price">$18.99</p>
+        <button class="btn-cart" onclick="addToCart('Desert Rose Cactus', 18.99)">Add to Cart</button>
+      </div>
+    </article>
+
+    <article class="gallery-card" data-category="indoor">
+      <div class="gallery-img" style="background:linear-gradient(135deg,#d4e8d4,#b4d4b4);">🌿</div>
+      <div class="gallery-info">
+        <h3>Pothos Golden</h3>
+        <span class="tag">Indoor</span>
+        <p>Trailing vine. Tolerates low light. Fast grower.</p>
+        <p class="price">$12.99</p>
+        <button class="btn-cart" onclick="addToCart('Pothos Golden', 12.99)">Add to Cart</button>
+      </div>
+    </article>
+
+    <article class="gallery-card" data-category="floral">
+      <div class="gallery-img" style="background:linear-gradient(135deg,#f0e0d0,#e0c0b0);">🌺</div>
+      <div class="gallery-info">
+        <h3>Anthurium Red</h3>
+        <span class="tag">Floral</span>
+        <p>Glossy red spathes. Tropical. High humidity lover.</p>
+        <p class="price">$27.99</p>
+        <button class="btn-cart" onclick="addToCart('Anthurium Red', 27.99)">Add to Cart</button>
+      </div>
+    </article>
+
+    <article class="gallery-card" data-category="indoor">
+      <div class="gallery-img" style="background:linear-gradient(135deg,#e0ecda,#c8e0c4);">🌾</div>
+      <div class="gallery-info">
+        <h3>Snake Plant</h3>
+        <span class="tag">Indoor</span>
+        <p>Air purifier. Low light. Very drought tolerant.</p>
+        <p class="price">$22.99</p>
+        <button class="btn-cart" onclick="addToCart('Snake Plant', 22.99)">Add to Cart</button>
+      </div>
+    </article>
+
+    <article class="gallery-card" data-category="floral">
+      <div class="gallery-img" style="background:linear-gradient(135deg,#dde8f0,#bdd4e8);">💐</div>
+      <div class="gallery-info">
+        <h3>Hydrangea Bouquet</h3>
+        <span class="tag">Floral</span>
+        <p>Full, lush heads. Available in 6 colors. Cut fresh daily.</p>
+        <p class="price">$45.99</p>
+        <button class="btn-cart" onclick="addToCart('Hydrangea Bouquet', 45.99)">Add to Cart</button>
+      </div>
+    </article>
+
+    <article class="gallery-card" data-category="outdoor">
+      <div class="gallery-img" style="background:linear-gradient(135deg,#e8f0d4,#cce0a0);">🌻</div>
+      <div class="gallery-info">
+        <h3>Sunflower Mix</h3>
+        <span class="tag">Outdoor</span>
+        <p>Full sun. 4–6 ft tall. Pollinator favorite.</p>
+        <p class="price">$9.99</p>
+        <button class="btn-cart" onclick="addToCart('Sunflower Mix', 9.99)">Add to Cart</button>
+      </div>
+    </article>
+
+    <article class="gallery-card" data-category="succulent">
+      <div class="gallery-img" style="background:linear-gradient(135deg,#f0e8d8,#e0d0b8);">🌸</div>
+      <div class="gallery-info">
+        <h3>Echeveria Set (3-pack)</h3>
+        <span class="tag">Succulent</span>
+        <p>Rosette form. Drought tolerant. Ideal for dish gardens.</p>
+        <p class="price">$16.99</p>
+        <button class="btn-cart" onclick="addToCart('Echeveria Set', 16.99)">Add to Cart</button>
+      </div>
+    </article>
+
+    <article class="gallery-card" data-category="outdoor">
+      <div class="gallery-img" style="background:linear-gradient(135deg,#d8e8c8,#b8d8a0);">🌳</div>
+      <div class="gallery-info">
+        <h3>Meyer Lemon Tree</h3>
+        <span class="tag">Outdoor</span>
+        <p>Fruit-bearing. Full sun. Houston-climate approved.</p>
+        <p class="price">$59.99</p>
+        <button class="btn-cart" onclick="addToCart('Meyer Lemon Tree', 59.99)">Add to Cart</button>
+      </div>
+    </article>
+
+    <article class="gallery-card" data-category="floral">
+      <div class="gallery-img" style="background:linear-gradient(135deg,#f8e8f0,#f0c8e0);">🌷</div>
+      <div class="gallery-info">
+        <h3>Tulip Arrangement</h3>
+        <span class="tag">Floral</span>
+        <p>Spring classic. 12-stem bundle. Multiple colors available.</p>
+        <p class="price">$38.99</p>
+        <button class="btn-cart" onclick="addToCart('Tulip Arrangement', 38.99)">Add to Cart</button>
+      </div>
+    </article>
+
+    <article class="gallery-card" data-category="indoor">
+      <div class="gallery-img" style="background:linear-gradient(135deg,#e0daf0,#c8c0e8);">🌱</div>
+      <div class="gallery-info">
+        <h3>Peace Lily</h3>
+        <span class="tag">Indoor</span>
+        <p>White blooms. Air-cleaning. Shade tolerant.</p>
+        <p class="price">$24.99</p>
+        <button class="btn-cart" onclick="addToCart('Peace Lily', 24.99)">Add to Cart</button>
+      </div>
+    </article>
+
+    <article class="gallery-card" data-category="succulent">
+      <div class="gallery-img" style="background:linear-gradient(135deg,#dce8d8,#c0d8b8);">🪸</div>
+      <div class="gallery-info">
+        <h3>Aloe Vera Large</h3>
+        <span class="tag">Succulent</span>
+        <p>Medicinal properties. Sun to partial shade. Easy care.</p>
+        <p class="price">$19.99</p>
+        <button class="btn-cart" onclick="addToCart('Aloe Vera Large', 19.99)">Add to Cart</button>
+      </div>
+    </article>
+
+  </div>
+
+  <div id="cartNotif" class="cart-notif" aria-live="polite"></div>
+  <div class="view-cart-wrap">
+    <button class="btn btn-primary" onclick="viewCart()">🛒 View Cart (<span id="cartCount">0</span>)</button>
+  </div>
+</section>
+
+<!-- Cart Modal -->
+<div id="cartModal" class="modal-overlay" role="dialog" aria-modal="true" style="display:none">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeCart()" aria-label="Close cart">&times;</button>
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <div id="cartTotal" class="cart-total"></div>
+    <a href="custom.html" class="btn btn-primary" style="margin-top:1rem;display:inline-block">Place Custom Order</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo-leaf">🌿</span>
+      <span class="logo-text">Verdant Roots</span>
+      <p>Bringing nature indoors since 2010.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="custom.html">Custom Orders</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>📍 4201 Greenway Drive, Houston, TX</p>
+      <p>📞 (713) 555-0182</p>
+      <p>✉️ hello@verdantroots.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Verdant Roots Plant Nursery. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
